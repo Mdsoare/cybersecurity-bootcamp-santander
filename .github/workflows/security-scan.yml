@@ -170,7 +170,7 @@ jobs:
           bandit -r . -x ./node_modules,./.venv,./tests -f sarif -o bandit-results.sarif || true
 
       - name: Upload do Relatório SARIF do Bandit
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         if: always()
         with:
           sarif_file: bandit-results.sarif
@@ -198,13 +198,13 @@ jobs:
           python-version: "3.11"
 
       - name: Inicializar CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
         with:
           languages: ${{ matrix.language }}
           queries: security-extended,security-and-quality
 
       - name: Executar Análise CodeQL
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
 
   # -------------------------------------------------------------
   # JOB 9: SAST Open Source com Horusec
@@ -236,7 +236,7 @@ jobs:
           fi
 
       - name: Upload Horusec SARIF report
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         if: always() && steps.check_sarif.outputs.has_results == 'true'
         with:
           sarif_file: horusec-results.sarif
@@ -286,7 +286,7 @@ jobs:
           fi
 
       - name: Upload do Relatório SARIF do Semgrep
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         if: always() && steps.check_sarif.outputs.has_results == 'true'
         with:
           sarif_file: semgrep.sarif
@@ -360,7 +360,7 @@ jobs:
           severity: "CRITICAL,HIGH"
 
       - name: Upload do Relatório SARIF do Trivy
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
         if: always()
         with:
           sarif_file: "trivy-results.sarif"
